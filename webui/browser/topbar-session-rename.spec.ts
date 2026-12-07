@@ -93,7 +93,15 @@ test("renames a lone session from its breadcrumb title and reopens the editor fr
   await moveToHint(page, connection);
   await expect(page.getByRole("tooltip")).toHaveText("Connected");
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
-  await breadcrumb.getByRole("button", { name: "Switch project" }).hover();
+  const switchProject = breadcrumb.getByRole("button", { name: "Switch project" });
+  const capsule = breadcrumb.getByTestId("topbar-left-capsule");
+  const [pill, mark, arrow] = await Promise.all(
+    [capsule, capsule.locator("img"), switchProject.locator("svg path")].map(async el => (await el.boundingBox())!),
+  );
+  const leftGap = mark.x - pill.x;
+  const rightGap = pill.x + pill.width - (arrow.x + arrow.width);
+  expect(Math.abs(leftGap - rightGap)).toBeLessThanOrEqual(2);
+  await switchProject.hover();
   const label = breadcrumb.getByRole("button", { name: title });
   await expect(breadcrumb.getByRole("button", { name: "Switch session" })).toHaveCount(0);
   const input = page.getByRole("textbox", { name: "Topic name" });
@@ -170,19 +178,23 @@ test.describe("mobile overflow menu", () => {
     await expect(page.getByRole("menuitem", { name: "Search" })).toBeVisible();
     await expect(page.getByRole("menuitem", { name: /Switch host/ })).toBeVisible();
 
+    const dismissDialog = async (name: string) => {
+      const dialog = page.getByRole("dialog", { name, exact: true });
+      // A dialog can be visible before its entrance finishes and it accepts input.
+      await dialog.click({ trial: true });
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    };
     await page.getByRole("menuitem", { name: "Message navigation" }).click();
-    await expect(page.getByRole("dialog", { name: "My messages" })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await dismissDialog("My messages");
 
     await more.click();
     await page.getByRole("menuitem", { name: "Automations" }).first().click();
-    await expect(page.getByRole("dialog", { name: "Automations" })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await dismissDialog("Automations");
 
     await more.click();
     await page.getByRole("menuitem", { name: /Switch host/ }).click();
-    await expect(page.getByRole("dialog", { name: "Switch host" })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await dismissDialog("Switch host");
 
     await more.click();
     await page.getByRole("menuitem", { name: "Search" }).click();
