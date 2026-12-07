@@ -102,7 +102,6 @@ class _GatewayAgentContractStub:
         pass
 
     enqueue_if_idle = AsyncMock()
-    run_when_session_idle = AsyncMock()
 
     @staticmethod
     def mcp_runtime_status() -> dict[str, str]:
