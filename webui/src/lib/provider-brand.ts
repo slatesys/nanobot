@@ -192,6 +192,7 @@ const PROVIDER_BRANDS: Record<string, ProviderBrand> = {
     "https://raw.githubusercontent.com/MoonshotAI/Branding-Guide/main/scenarios/04-k-only/k-only-light.svg",
   ]),
   lm_studio: { ...brand("lmstudio.ai", "#111827", "LM"), logoLayout: "tile" },
+  lunomi: brand("lunomi.io", "#2FBFAD", "LN", ["https://lunomi.io/static/icons/favicon.svg"]),
   longcat: brand("longcat.ai", "#4F8CFF", "LC", [
     "https://s3plus.meituan.net/aigc-media-resources/longcat/yeqian-logo.svg",
   ]),

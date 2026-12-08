@@ -214,6 +214,10 @@ Nanobot sends the model ID unchanged, including its provider prefix. Use Eden AI
 
 Select **aimlapi.com** in **Settings → Models**, add your API key, and choose a chat model from its catalog. For manual configuration, use `providers.aimlapiGateway.apiKey`, set the preset's `provider` to `aimlapi_gateway`, and use the full catalog model ID, such as `openai/gpt-5` or `aimlapi/dynamic-router`. The default endpoint is `https://api.aimlapi.com/v1`; you may override `apiBase` with a compatible endpoint. An existing custom provider named `aimlapi` remains separate.
 
+### Lunomi
+
+Select **Lunomi** in **Settings → Models**, add your API key from [lunomi.io/keys](https://lunomi.io/keys), and choose one of its 1M-context FP8 chat models (`deepseek-v4.1-flash-uncensored`, `deepseek-v4.1-flash-uncensored-nothink`, `qwen4-35b-a3b-uncensored`, or `qwen4-35b-a3b-uncensored-nothink`). For manual configuration, use `providers.lunomi.apiKey`, set the preset's `provider` to `lunomi`, and pass bare model IDs unchanged. The default endpoint is `https://api.lunomi.io/v1` (supporting both Chat Completions and Responses APIs); you may override `apiBase` with a compatible endpoint.
+
 ### OpenCode Zen and Go
 
 OpenCode Zen and OpenCode Go are OpenCode-managed gateways for coding-agent models. They share `OPENCODE_API_KEY`, but use separate provider config keys and default base URLs in nanobot.

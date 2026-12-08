@@ -25,6 +25,7 @@ export const PROVIDER_ICONS: Record<string, IconComponent> = {
   skywork: Sparkles,
   aihubmix: Triangle,
   aimlapi_gateway: Sparkles,
+  lunomi: Sparkles,
   anthropic: Brain,
   openai: Bot,
   deepseek: Waves,

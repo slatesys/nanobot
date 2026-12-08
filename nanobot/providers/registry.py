@@ -346,6 +346,47 @@ PROVIDERS: tuple[ProviderSpec, ...] = (
         strip_model_prefixes=("aimlapi_gateway",),
         model_catalog_types=("openai/chat-completions",),
     ),
+    # Lunomi: OpenAI-compatible 1M-context uncensored open-weight FP8 inference API.
+    _openai_gateway(
+        name="lunomi",
+        keywords=("lunomi",),
+        env_key="LUNOMI_API_KEY",
+        display_name="Lunomi",
+        detect_by_base_keyword="lunomi.io",
+        default_api_base="https://api.lunomi.io/v1",
+        accepts_legacy_custom_config=True,
+        strip_model_prefixes=("lunomi",),
+        builtin_models=(
+            ProviderModelSpec(
+                id="deepseek-v4.1-flash-uncensored",
+                label="DeepSeek V4.1 Flash Uncensored",
+                owned_by="lunomi",
+                context_window=1_048_576,
+                max_output_tokens=32_768,
+            ),
+            ProviderModelSpec(
+                id="deepseek-v4.1-flash-uncensored-nothink",
+                label="DeepSeek V4.1 Flash Uncensored (No Think)",
+                owned_by="lunomi",
+                context_window=1_048_576,
+                max_output_tokens=32_768,
+            ),
+            ProviderModelSpec(
+                id="qwen4-35b-a3b-uncensored",
+                label="Qwen4 35B-A3B Uncensored",
+                owned_by="lunomi",
+                context_window=1_048_576,
+                max_output_tokens=32_768,
+            ),
+            ProviderModelSpec(
+                id="qwen4-35b-a3b-uncensored-nothink",
+                label="Qwen4 35B-A3B Uncensored (No Think)",
+                owned_by="lunomi",
+                context_window=1_048_576,
+                max_output_tokens=32_768,
+            ),
+        ),
+    ),
     _OPENCODE_ZEN,
     # Compatibility alias for configs that already used providers.opencodeZen.
     replace(
